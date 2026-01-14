@@ -1,4 +1,3 @@
-// Fonction pour formater les dates
 function formatDate(dateStr) {
 	if (!dateStr) return '';
 	const parts = dateStr.split('-');
@@ -11,35 +10,28 @@ function formatDate(dateStr) {
 }
 // Fonction pour mettre à jour l'aperçu
 function updatePreview() {
-	// Infos générales
 	document.getElementById('prev-prenom').textContent = document.getElementById('prenom').value || 'Prénom';
 	document.getElementById('prev-nom').textContent = document.getElementById('nom').value || 'Nom';
-
 	const titre = document.getElementById('titre_professionnel').value;
 	const titreContainer = document.getElementById('prev-titre-container');
 	titreContainer.textContent = titre;
 	titreContainer.style.display = titre ? 'block' : 'none';
-
 	const email = document.getElementById('email').value;
 	const emailSpan = document.getElementById('prev-email');
 	emailSpan.textContent = email;
 	emailSpan.style.display = email ? 'inline' : 'none';
-
 	const telephone = document.getElementById('telephone').value;
 	const telSpan = document.getElementById('prev-telephone');
 	telSpan.textContent = telephone ? ' • ' + telephone : '';
 	telSpan.style.display = telephone ? 'inline' : 'none';
-
 	const adresse = document.getElementById('adresse').value;
 	const adresseSpan = document.getElementById('prev-adresse');
 	adresseSpan.textContent = adresse ? ' • ' + adresse : '';
 	adresseSpan.style.display = adresse ? 'inline' : 'none';
-
 	const description = document.getElementById('description').value;
 	const descContainer = document.getElementById('prev-description-container');
 	descContainer.innerHTML = description.replace(/\n/g, '<br>');
 	descContainer.style.display = description ? 'block' : 'none';
-	// Expériences
 	updateExperiences();
 	updateFormations();
 	updateCompetences();
@@ -53,7 +45,6 @@ function updateExperiences() {
 			const debut = document.querySelectorAll('input[name="exp_debut[]"]')[i]?.value || '';
 			const fin = document.querySelectorAll('input[name="exp_fin[]"]')[i]?.value || '';
 			const desc = document.querySelectorAll('textarea[name="exp_description[]"]')[i]?.value || '';
-
 			experiences.push({ intitule: input.value, entreprise, debut, fin, desc });
 		}
 	});
@@ -120,7 +111,6 @@ function updateCompetences() {
 		</div>
 	`).join('');
 }
-// Ajouter listeners sur tous les champs
 function attachListeners() {
 	document.querySelectorAll('input, textarea, select').forEach(field => {
 		if (!field.hasListener) {
@@ -130,7 +120,7 @@ function attachListeners() {
 		}
 	});
 }
-// Observer pour détecter les ajouts dynamiques
+
 const observer = new MutationObserver(() => {
 	attachListeners();
 	updatePreview();
@@ -138,7 +128,6 @@ const observer = new MutationObserver(() => {
 observer.observe(document.getElementById('exp-container'), { childList: true, subtree: true });
 observer.observe(document.getElementById('form-container'), { childList: true, subtree: true });
 observer.observe(document.getElementById('comp-container'), { childList: true, subtree: true });
-// Templates pour ajouter des éléments
 const templates = {
 	exp: `<div class="card mb-3 border-start border-primary border-4"><div class="card-body"><div class="row g-3 mb-3"><div class="col-md-6"><input type="text" name="exp_intitule[]" placeholder="Poste" class="form-control" required></div><div class="col-md-6"><input type="text" name="exp_entreprise[]" placeholder="Entreprise" class="form-control" required></div></div><div class="row g-3 mb-3"><div class="col-md-6"><input type="month" name="exp_debut[]" class="form-control" required></div><div class="col-md-6"><input type="month" name="exp_fin[]" class="form-control"></div></div><textarea name="exp_description[]" rows="2" placeholder="Description" class="form-control"></textarea><button type="button" class="btn btn-sm btn-danger mt-2" onclick="this.closest('.card').remove()">✕ Supprimer</button></div></div>`,
 	form: `<div class="card mb-3 border-start border-primary border-4"><div class="card-body"><div class="row g-3 mb-3"><div class="col-md-6"><input type="text" name="form_diplome[]" placeholder="Diplôme" class="form-control" required></div><div class="col-md-6"><input type="text" name="form_etablissement[]" placeholder="Établissement" class="form-control" required></div></div><div class="row g-3 mb-3"><div class="col-md-6"><input type="month" name="form_debut[]" class="form-control" required></div><div class="col-md-6"><input type="month" name="form_fin[]" class="form-control"></div></div><textarea name="form_description[]" rows="2" placeholder="Description" class="form-control"></textarea><button type="button" class="btn btn-sm btn-danger mt-2" onclick="this.closest('.card').remove()">✕ Supprimer</button></div></div>`,
@@ -150,7 +139,7 @@ function addItem(type) {
 	d.innerHTML = templates[type];
 	c.appendChild(d.firstElementChild);
 }
-// Initialisation
+
 document.addEventListener('DOMContentLoaded', () => {
 	attachListeners();
 	updatePreview();
