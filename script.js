@@ -8,7 +8,7 @@ function formatDate(dateStr) {
 	}
 	return dateStr;
 }
-// Fonction pour mettre à jour l'aperçu
+// mettre à jour l'aperçu
 function updatePreview() {
 	document.getElementById('prev-prenom').textContent = document.getElementById('prenom').value || 'Prénom';
 	document.getElementById('prev-nom').textContent = document.getElementById('nom').value || 'Nom';
