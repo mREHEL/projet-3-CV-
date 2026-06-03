@@ -56,3 +56,44 @@ h2 {
 	transform: translateY(-4px);
 	box-shadow: 0 12px 35px rgba(16, 185, 129, 0.5);
 }
+
+@media print {
+	body.printing-cv {
+		background: #ffffff !important;
+	}
+
+	body.printing-cv header,
+	body.printing-cv form,
+	body.printing-cv h3 {
+		display: none !important;
+	}
+
+	body.printing-cv main,
+	body.printing-cv .container-fluid,
+	body.printing-cv .row,
+	body.printing-cv .col-lg-6 {
+		display: block !important;
+		width: 100% !important;
+		max-width: none !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	body.printing-cv .col-lg-6:first-child {
+		display: none !important;
+	}
+
+	body.printing-cv .bg-white {
+		box-shadow: none !important;
+		padding: 0 !important;
+		max-height: none !important;
+		overflow: visible !important;
+	}
+
+	body.printing-cv #previewArea {
+		border: 0 !important;
+		border-radius: 0 !important;
+		padding: 0 !important;
+		background: #ffffff !important;
+	}
+}
